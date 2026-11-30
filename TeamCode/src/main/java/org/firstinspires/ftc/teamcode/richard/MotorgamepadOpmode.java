@@ -8,5 +8,5 @@ import org.firstinspires.ftc.teamcode.jeremiah.ProgrammingBoard4;
 
 @TeleOp(name="Richard MotorGamepadOpmode")
 public class MotorgamepadOpmode {
-     programmingBoard4 board
+     programmingBoard4 board;
 }
