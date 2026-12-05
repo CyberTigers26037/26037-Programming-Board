@@ -22,5 +22,8 @@ public class MotorGamepadOpmode2 extends OpMode {
 
         board.setMotorSpeed(motorSpeed);
 
+        telemetry.addData("Motor speed",motorSpeed);
+        telemetry.addData("Motor rotations",board.getMotorRotations());
+
     }
 }
