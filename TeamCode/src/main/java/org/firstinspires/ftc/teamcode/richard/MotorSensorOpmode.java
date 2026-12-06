@@ -3,11 +3,13 @@ package org.firstinspires.ftc.teamcode.richard;
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
 import com.qualcomm.robotcore.eventloop.opmode.TeleOp;
 
-import org.firstinspires.ftc.teamcode.jeremiah.ProgrammingBoard4;
+import org.firstinspires.ftc.teamcode.bryceson.Mechanisms.ProgrammingBoard4;
 
 @TeleOp(name="Richard MotorSensorOpmode")
 public class MotorSensorOpmode extends OpMode {
     ProgrammingBoard4 board = new ProgrammingBoard4();
+
+
 
     @Override
     public void init() {
@@ -16,10 +18,9 @@ public class MotorSensorOpmode extends OpMode {
 
     @Override
     public void loop() {
-        if(board.isTouchSensorPressed()) {
-            board.setMotorSpeed(0.1);
-        }
-        else {
+        if (board.isTouchSensorPressed()) {
+            board.setMotorSpeed(0.5);
+        } else {
             board.setMotorSpeed(0.0);
         }
         telemetry.addData("motor rotations", board.getMotorRotations());
