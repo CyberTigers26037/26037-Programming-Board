@@ -9,6 +9,10 @@ import com.qualcomm.robotcore.hardware.DistanceSensor;
 import com.qualcomm.robotcore.hardware.HardwareMap;
 import com.qualcomm.robotcore.hardware.IMU;
 import com.qualcomm.robotcore.hardware.Servo;
+import com.qualcomm.robotcore.util.Range;
+
+import org.firstinspires.ftc.robotcore.external.navigation.AngleUnit;
+import org.firstinspires.ftc.robotcore.external.navigation.DistanceUnit;
 
 public class ProgrammingBoard8 {
     private DigitalChannel touchSensor;
@@ -45,5 +49,25 @@ public class ProgrammingBoard8 {
         return !touchSensor.getState();
     }
 
-    public void setMotorSpeed
+    public void setMotorSpeed (double speed) {
+        motor.setPower(speed);
+    }
+    public double getMotorRotations() {
+        return motor.getCurrentPosition() / ticksPerRotation;
+    }
+    public void setServoPosition(double position) {
+        servo.setPosition(position);
+    }
+    public double getPotAngle() {
+        return Range.scale(pot.getVoltage(), 0, pot.getMaxVoltage(), 0, 270);
+    }
+    public int getAmountRed() {
+        return colorSensor.red();
+    }
+    public double getDistance(DistanceUnit du) {
+        return distanceSensor.getDistance(du);
+    }
+    public double getHeading(AngleUnit angleUnit) {
+        return imu.getRobotYawPitchRollAngles().getYaw(angleUnit);
+    }
 }
